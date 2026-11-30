@@ -3,6 +3,7 @@ schema_version: 1
 context:
   name: custodian
   version: "2026.11.30"
+  python_min: "3.12"
 
 package:
   name: ${{ name|lower }}
