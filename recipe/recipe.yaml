@@ -14,9 +14,12 @@ source:
   sha256: dfd40883abfc3b7f02e4732f27f69487c66d0a18c40e9b9efa71763119556264
 
 build:
-  number: 0
+  number: 1
   noarch: python
-  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  script:
+    env:
+      SETUPTOOLS_SCM_PRETEND_VERSION: ${{ version }}
+    content: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   python:
     entry_points:
       - cstdn = custodian.cli.cstdn:main
@@ -30,6 +33,7 @@ requirements:
     - python ${{ python_min }}.*
     - pip
     - setuptools
+    - setuptools-scm >=8
   run:
     - python >=${{ python_min }}
     - monty >=2026.7.16
